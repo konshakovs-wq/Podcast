@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arbeiten in Deutschland</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #12100a;
+    --bg-soft: #221d10;
+    --surface: rgba(255, 255, 255, 0.06);
+    --border: rgba(255, 255, 255, 0.10);
+    --text: #f7f2e6;
+    --text-dim: #c3b691;
+    --accent: #eab308;
+    --accent-soft: color-mix(in oklab, var(--accent) 35%, transparent);
+    --radius: 18px;
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --font-serif: "DM Serif Display", "Source Han Serif SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans);
+    color: var(--text);
+    background:
+      radial-gradient(1200px 700px at 15% -10%, color-mix(in oklab, var(--accent) 55%, transparent) 0%, transparent 55%),
+      radial-gradient(900px 600px at 100% 20%, color-mix(in oklab, var(--accent) 25%, transparent) 0%, transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, #05060d 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: clamp(24px, 4vw, 56px) clamp(20px, 4vw, 40px) 80px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    backdrop-filter: blur(8px);
+  }
+  .eyebrow .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  h1.title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: clamp(32px, 5.5vw, 56px);
+    line-height: 1.1;
+    margin: 20px 0 8px;
+    letter-spacing: -0.01em;
+  }
+  p.subtitle {
+    color: var(--text-dim);
+    font-size: clamp(16px, 1.5vw, 19px);
+    margin: 0 0 32px;
+    max-width: 720px;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    color: var(--text-dim);
+    font-size: 14px;
+    margin-bottom: 32px;
+  }
+  .meta strong { color: var(--text); font-weight: 600; }
+  .hero {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow);
+    background: var(--bg-soft);
+  }
+  .hero img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero .gradient {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 45%, rgba(5, 6, 13, 0.85) 100%);
+  }
+  .hero .credit {
+    position: absolute; bottom: 12px; left: 16px; right: 16px;
+    font-size: 12px; color: rgba(255,255,255,0.72);
+    display: flex; justify-content: space-between; gap: 12px;
+  }
+  .hero .credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .player {
+    position: sticky;
+    top: 16px;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 16px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow);
+    margin-bottom: 40px;
+  }
+  .player .cover {
+    width: 72px; height: 72px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--accent) 0%, color-mix(in oklab, var(--accent) 35%, black) 100%);
+    display: grid; place-items: center;
+    color: #fff;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 24px;
+  }
+  .player .cover img { width: 100%; height: 100%; object-fit: cover; }
+  .player .info { min-width: 0; }
+  .player .info .name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .player .info .caption { font-size: 12px; color: var(--text-dim); }
+  .player audio {
+    grid-column: 1 / -1;
+    width: 100%;
+    accent-color: var(--accent);
+    margin-top: 4px;
+  }
+  .player audio::-webkit-media-controls-panel {
+    background: rgba(255,255,255,0.04);
+  }
+  .chapters {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .chapter {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 14px;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+    cursor: pointer;
+  }
+  .chapter:hover { border-color: var(--accent-soft); transform: translateY(-1px); }
+  .chapter .num {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .chapter .body h3 {
+    margin: 0; font-size: 16px; font-weight: 600; color: var(--text);
+  }
+  .chapter .body p {
+    margin: 4px 0 0; color: var(--text-dim); font-size: 13px;
+  }
+  .chapter .ts { color: var(--text-dim); font-size: 13px; font-variant-numeric: tabular-nums; }
+  section.article {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(24px, 3vw, 40px);
+    box-shadow: var(--shadow);
+    margin-bottom: 32px;
+  }
+  section.article h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(22px, 2.4vw, 28px);
+    margin: 32px 0 12px;
+    letter-spacing: -0.01em;
+  }
+  section.article h2:first-of-type { margin-top: 0; }
+  section.article p {
+    font-size: 16px;
+    color: #dcdde7;
+    margin: 0 0 16px;
+  }
+  section.article figure {
+    margin: 24px 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #000;
+  }
+  section.article figure img {
+    width: 100%; height: auto; display: block;
+  }
+  section.article figure figcaption {
+    font-size: 12px; color: var(--text-dim);
+    padding: 10px 14px;
+    background: rgba(0,0,0,0.35);
+  }
+  section.article figure figcaption a { color: inherit; text-underline-offset: 3px; }
+  .transcript {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+  .transcript summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+  .transcript pre {
+    margin-top: 16px;
+    white-space: pre-wrap;
+    color: #cfd0dd;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  footer {
+    margin-top: 40px;
+    color: var(--text-dim);
+    font-size: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+  footer a { color: inherit; text-underline-offset: 3px; }
+  @media (max-width: 640px) {
+    .player { grid-template-columns: 56px 1fr; }
+    .player .cover { width: 56px; height: 56px; font-size: 20px; }
+    .chapter { grid-template-columns: 40px 1fr auto; padding: 12px 14px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <span class="eyebrow"><span class="dot"></span>Video-Podcast</span>
+  <h1 class="title">Arbeiten in Deutschland</h1>
+  <p class="subtitle">Lena und Tobias sprechen über den deutschen Arbeitsmarkt, den Bildungsgutschein und Master School</p>
+  <div class="meta">
+    <span><strong>Host:</strong> Lena &amp; Tobias</span>
+    <span><strong>Duration:</strong> 4:31</span>
+    <span><strong>Date:</strong> 2026-12-23</span>
+  </div>
+
+  
+
+<div class="hero"><img src="https://storage.googleapis.com/ot-pt/code_agent/nano2_image_generator/2026-12-23/8e8be6a60b6c/podcast_hero.png?Expires=1800575733&GoogleAccessId=gcs-owner%40oreateai-434511.iam.gserviceaccount.com&Signature=I6I8Vx9YLQr3MSy3pJwV8FO68EJhYYlQCeAqOoGGNDEDBrb6lzgPph1SVGM3KoIRK62Y%2BY8W0a2QGpZuoAAhOf1WZ0G1r%2B2%2F2YvqJVta3PGBOg6FzpIZf160BM4B%2F7wnifEV8jnUZqO79fKjY4xoVozlXDPiPHNxGD2tC0KaW7T%2F2QshQ8mxXKi2ksvLxfw3cMhIn4NZdVeBG68Qr6Sv0s%2BFUkQ6vFtTs8%2BOIUbpHoIEdWaEgA8Lrg%2F8zht6K2dOu6Wyk%2F90XqLRMqlUI9T09iMsr7CS9GUTCshNCu1oUEM%2FrmgrQCTa4a6eRizd2h643KQPzVzga5ENlMbYFcC9jg%3D%3D" alt="Arbeiten in Deutschland" loading="lazy"><div class="gradient"></div><div class="credit"><span>Video-Podcast</span><span>KI-generiertes Bild</span></div></div>
+
+  <div class="player" role="region" aria-label="Podcast player">
+    <div class="cover"><img src="https://storage.googleapis.com/ot-pt/code_agent/nano2_image_generator/2026-12-23/8e8be6a60b6c/podcast_hero.png?Expires=1800575733&GoogleAccessId=gcs-owner%40oreateai-434511.iam.gserviceaccount.com&Signature=I6I8Vx9YLQr3MSy3pJwV8FO68EJhYYlQCeAqOoGGNDEDBrb6lzgPph1SVGM3KoIRK62Y%2BY8W0a2QGpZuoAAhOf1WZ0G1r%2B2%2F2YvqJVta3PGBOg6FzpIZf160BM4B%2F7wnifEV8jnUZqO79fKjY4xoVozlXDPiPHNxGD2tC0KaW7T%2F2QshQ8mxXKi2ksvLxfw3cMhIn4NZdVeBG68Qr6Sv0s%2BFUkQ6vFtTs8%2BOIUbpHoIEdWaEgA8Lrg%2F8zht6K2dOu6Wyk%2F90XqLRMqlUI9T09iMsr7CS9GUTCshNCu1oUEM%2FrmgrQCTa4a6eRizd2h643KQPzVzga5ENlMbYFcC9jg%3D%3D" alt="cover"></div>
+    <div class="info">
+      <div class="name">Arbeiten in Deutschland</div>
+      <div class="caption">Lena &amp; Tobias · Video-Podcast</div>
+    </div>
+    <audio controls preload="metadata" src="https://storage.googleapis.com/ot-pt/present_files/2026-12-23/12680303/112037099/adaf93c9f31040b582dd3e44fedb41bc_.mp3?Expires=1800575697&GoogleAccessId=gcs-owner%40oreateai-434511.iam.gserviceaccount.com&Signature=fUzdxk5lbHSTov%2FV4c%2F06jE0TH73AEc7OilIg9DntVEd2vcAPQK5HmWPyoN%2F8DIuCduL51pYJgiPFPymWcI0R6gf0Tri%2Bpyz5O5m%2FcVbMtOR9%2FUSXF5%2Fn8srFESdFPK7lL3KBTkUTt8mqf7sLWWlHb65940JZ0FqMNsiA6NZpqCwAz5OK6xGbPPesKKIHoWzl32R%2FffnbAYEP9CPo7C9USrIyLBRSKyvuEW4%2Bfl2dg%2BEuiLbLBo3y4s6FvWFVFIdpi6bHcxEa3MuPmQI%2FaSKFTJrrt8vXTMLk6v11HTv8L1AFrapRiWpzBnZfAsaVX0FNwZl8eWcgvdXw0lALHQfgQ%3D%3D"></audio>
+  </div>
+
+  <section class="chapters" aria-label="Chapters"><a class="chapter" href="#chapter-1"><div class="num">01</div><div class="body"><h3>Willkommen zu unserem Video-Podcast</h3><p>Lena: Hallo und herzlich willkommen zu einem neuen Video-Podcast auf YouTube! Ich bin Lena, ich bin Deutschlehrerin und </p></div><div class="ts">0:00</div></a>
+<a class="chapter" href="#chapter-2"><div class="num">02</div><div class="body"><h3>Der kostenlose Deutschtest</h3><p>Lena: Das Thema ist nicht ganz einfach. Weißt du noch nicht, wie gut dein Deutsch ist? Dann klicke auf den Link unter de</p></div><div class="ts">0:35</div></a>
+<a class="chapter" href="#chapter-3"><div class="num">03</div><div class="body"><h3>Tobias&#x27; Weg in die Arbeitswelt</h3><p>Lena: Kannst du uns erzählen, wann du angefangen hast zu arbeiten und warum du heute hier bist?</p></div><div class="ts">0:51</div></a>
+<a class="chapter" href="#chapter-4"><div class="num">04</div><div class="body"><h3>Welche Arbeitsbereiche wachsen gerade?</h3><p>Lena: Meine erste Frage ist ganz allgemein: Welche Arbeitsbereiche wachsen gerade? Welche Bereiche sind für Bewerber int</p></div><div class="ts">1:43</div></a>
+<a class="chapter" href="#chapter-5"><div class="num">05</div><div class="body"><h3>Master School und der Bildungsgutschein</h3><p>Lena: Vor Kurzem habe ich Master School entdeckt. Kennst du das?</p></div><div class="ts">2:37</div></a>
+<a class="chapter" href="#chapter-6"><div class="num">06</div><div class="body"><h3>Voraussetzungen, Kurse und Abschied</h3><p>Lena: Welche Voraussetzungen muss man erfüllen? Und was kann man dort lernen?</p></div><div class="ts">3:19</div></a></section>
+
+  <section class="article">
+    <h2 id="chapter-1">Willkommen zu unserem Video-Podcast</h2>
+<p>Lena: Hallo und herzlich willkommen zu einem neuen Video-Podcast auf YouTube! Ich bin Lena, ich bin Deutschlehrerin und die Gastgeberin dieses Podcasts. Heute bin ich nicht allein – ich brauche Hilfe. Hi!</p>
+<p>Tobias: Hallo, Lena!</p>
+<p>Lena: Mein Mann Tobias ist auch dabei. Wir sprechen heute über ein sehr wichtiges Thema: Arbeiten in Deutschland. Freust du dich auf das Gespräch?</p>
+<p>Tobias: Na klar, immer!</p>
+<p>Lena: Gebt uns einen Daumen nach oben, abonniert meinen Kanal und schreibt in die Kommentare: Was ist euer Beruf? Ich bin gespannt – und auch ein bisschen aufgeregt.</p>
+<h2 id="chapter-2">Der kostenlose Deutschtest</h2>
+<p>Lena: Das Thema ist nicht ganz einfach. Weißt du noch nicht, wie gut dein Deutsch ist? Dann klicke auf den Link unter dem Video und mach meinen kostenlosen Test. Der Test dauert etwa zehn Minuten. Du bekommst das Ergebnis per E-Mail. Viel Erfolg!</p>
+<h2 id="chapter-3">Tobias&#x27; Weg in die Arbeitswelt</h2>
+<figure><img src="https://storage.googleapis.com/ot-pt/code_agent/nano2_image_generator/2026-12-23/6a85468866c1/podcast_ch_arbeit.png?Expires=1800575750&GoogleAccessId=gcs-owner%40oreateai-434511.iam.gserviceaccount.com&Signature=Pnm2noWPBJFVYq4Qo%2FEqzB2ozTjmR%2FFczMJ2M2HFMJP9Nc49aD0PNwirMGiaRR7i7vwdS1TGJImqNFq2y5FrHjNF1Z%2BU72v937BgespFZ8rDumFPDA3EKW94ITZYiR0G6tG0Dyrq1iIamBpKfRNISks40Bm8BdwrTT8Ce0GjIeU2gWlckgpJcNI%2Bkxa5PBFYoJ6b1b9MOV2n3lHMHAyIAH9gNVUKUoQoOMeHHUZpEH835MCmd1Um0KkIBK2f9WkI%2BjJNIixktuXPXUSSF%2BFFYSeikXP8xy6zu6m5KFXheVbpVy4pjq%2BApz3ZQpPNGldIHf2cwsebN2%2Bi1AE90rhYXA%3D%3D" alt="Mann in einem modernen Bueros" loading="lazy"><figcaption><strong>Tobias' Weg in die Arbeitswelt</strong> — KI-generiertes Bild</figcaption></figure>
+<p>Lena: Kannst du uns erzählen, wann du angefangen hast zu arbeiten und warum du heute hier bist?</p>
+<p>Tobias: Ja, das ist ein bisschen kompliziert. Ich habe mit 16 Jahren angefangen zu arbeiten. Danach bin ich wieder zur Schule gegangen und habe studiert. Während des Studiums habe ich auch gearbeitet. Nach meinem Studium, mit Mitte 20, habe ich dann Vollzeit gearbeitet.</p>
+<p>Tobias: Ich habe viele verschiedene Dinge gemacht. Ich habe bei Airbus gearbeitet und später als Bankkaufmann in einer Bank. Ich habe viel ausprobiert und viel gesehen. Deshalb weiß ich schon einiges über den deutschen Arbeitsmarkt.</p>
+<p>Lena: Ich glaube, du hast in unserem Freundeskreis viel Erfahrung. Deshalb bist du heute bei uns.</p>
+<p>Tobias: Danke, Lena. Ich bin ein neugieriger Mensch, und ich wollte immer wissen, wie die Dinge funktionieren. Als junger Mann habe ich mich oft gefragt: Was passt zu mir? Heute weiß ich: Ausprobieren ist besser, als lange zu überlegen.</p>
+<h2 id="chapter-4">Welche Arbeitsbereiche wachsen gerade?</h2>
+<figure><img src="https://storage.googleapis.com/ot-pt/code_agent/nano2_image_generator/2026-12-23/7a452f7fb4ac/podcast_ch_it.png?Expires=1800575772&GoogleAccessId=gcs-owner%40oreateai-434511.iam.gserviceaccount.com&Signature=dDcdBQdKVziNsIwpYoXioCbdVr%2FFgqBoDQ1tiqatbm5JRczkNtX2vPj4U2jCQYt6NX2LBm04l3yh%2F6mgNqZLune6XsVVstd1OuuCkf6PssTdZEcCTEdzq%2BOrsBQ%2Fe5IJQs4mhq6ZhXp8YP0smlN%2Fo5bUEyBpI4hs37DJy47%2B7C4H0ZCurqpA25EqoTUciANgukHAq0LXVOe2JZXjjV1nBKkrMvtpgKOtQmj9D8b%2B5WbTQOU0pk842FRzuU1tmgBCdWhZKSCVUObEtzHdVb8AOT8TpXhAAOxU69s9UCpJG3DH42WM4NWDu49uHKXqHQ17TiSXUZ6G3DZfjj6bfilMMQ%3D%3D" alt="Modernes IT-Buero" loading="lazy"><figcaption><strong>Welche Arbeitsbereiche wachsen gerade?</strong> — KI-generiertes Bild</figcaption></figure>
+<p>Lena: Meine erste Frage ist ganz allgemein: Welche Arbeitsbereiche wachsen gerade? Welche Bereiche sind für Bewerber interessant?</p>
+<p>Tobias: Ich glaube, Büroarbeit wird in Deutschland immer wichtiger. Es gibt aber auch weiterhin viele Jobs in Fabriken und in der Produktion. Besonders wichtig sind heute alle Berufe rund um Computer und IT. Auch künstliche Intelligenz ist ein großes Thema. Künstliche Intelligenz ist eine Technik, mit der Computer bestimmte Aufgaben lösen können.</p>
+<p>Lena: Also sind vor allem IT-Berufe gefragt?</p>
+<p>Tobias: Ja, genau. Als ich jung war, war das noch anders. Damals hätte ich nicht gedacht, dass Computer einmal so wichtig werden. Heute arbeite ich selbst mit Computern und lerne jeden Tag etwas Neues. Ich bin mir sicher: Wer offen für Neues ist, hat gute Chancen.</p>
+<p>Lena: Als Lehrerin bin ich oft überrascht, wie schnell sich der Arbeitsmarkt verändert. Aber genau deshalb ist es gut, dass wir heute darüber sprechen.</p>
+<h2 id="chapter-5">Master School und der Bildungsgutschein</h2>
+<figure><img src="https://storage.googleapis.com/ot-pt/code_agent/nano2_image_generator/2026-12-23/889800e691a9/podcast_ch_lernen.png?Expires=1800575793&GoogleAccessId=gcs-owner%40oreateai-434511.iam.gserviceaccount.com&Signature=dzaqrVQhgmEQ5HAD%2Be2eJ%2F8zmdlCWWXEaA%2BvB6AkhFCqeFIsXCU%2FjkkmzgfwIbukxey%2FpQRCdk5ZD5KwNht0Tar2JAI%2FdQwijeMZiQgtPiX3VNN8A4ydCRtwVGNLRleDaNlgjDnOAiGYg%2FXZ%2FWlFmwmxr3XEcZL2Gz75APk3PC%2BfgRzHbXbmGuZt0WfLc6WDZMUZ2amfZSJD97ds%2B6aezLS9k5hkqRyHOKsxZIhnIqud1ULWhLV8Fub5GHYumjfcMq9Sg6gzXbmOZklyIkD2wakwZVp594I3oQUPKGapU%2Fiapbs4wUoFc4EP9MYpTCUU6JOUAaSsR%2FDeMU5SzGRBsg%3D%3D" alt="Online lernen am Laptop" loading="lazy"><figcaption><strong>Master School und der Bildungsgutschein</strong> — KI-generiertes Bild</figcaption></figure>
+<p>Lena: Vor Kurzem habe ich Master School entdeckt. Kennst du das?</p>
+<p>Tobias: Ja, klar. Master School arbeitet jetzt mit der deutschen Regierung zusammen. Menschen mit passenden Voraussetzungen können mit einem Bildungsgutschein kostenlos dort lernen. Der Staat bezahlt die ganze Ausbildung. Ist das nicht toll?</p>
+<p>Lena: Das klingt unglaublich. Und wer bekommt diesen Gutschein?</p>
+<p>Tobias: Den Bildungsgutschein stellt die Agentur für Arbeit aus. Wenn du beim Jobcenter gemeldet bist, berät dich dein Jobcenter und leitet dich weiter. Wenn du die Voraussetzungen erfüllst und die Förderung genehmigt wird, musst du nichts bezahlen. Der Gutschein gilt in der Regel drei Monate. Deshalb ist es wichtig, dass du dir vorher einen passenden Kurs aussuchst.</p>
+<h2 id="chapter-6">Voraussetzungen, Kurse und Abschied</h2>
+<p>Lena: Welche Voraussetzungen muss man erfüllen? Und was kann man dort lernen?</p>
+<p>Tobias: Also, du musst in Deutschland leben und arbeitslos oder arbeitssuchend gemeldet sein. Die Förderung ist auch möglich, wenn dir die Arbeitslosigkeit droht, zum Beispiel nach einer Kündigung. Du solltest gut Deutsch sprechen, etwa auf Niveau B2, und einen Computer mit Internet haben. Und du brauchst die Bereitschaft, jeden Tag etwas Neues zu lernen.</p>
+<p>Lena: Und was lernt man bei Master School?</p>
+<p>Tobias: Vor allem IT und Technik. Zum Beispiel Datenanalyse, Softwareentwicklung, Webentwicklung, Cloud, Cybersecurity und Kurse rund um künstliche Intelligenz. Die Kurse sind online, du lernst in einer Gruppe und mit Mentorinnen und Mentoren. Am Ende bekommst du ein Zertifikat, und Master School hilft dir auch bei der Jobsuche.</p>
+<p>Lena: Das klingt nach einer echten Chance. Ich bin überzeugt: Solche Angebote können für viele Menschen ein neuer Anfang sein.</p>
+<p>Tobias: Genau. Und ich bin mir sicher: Wer etwas Neues lernen will, findet heute mehr Möglichkeiten als je zuvor.</p>
+<p>Lena: Danke, Tobias, für das Gespräch. Und danke an euch fürs Zuschauen! Schreibt in die Kommentare, was euer Beruf ist und ob ihr schon einmal einen Bildungsgutschein genutzt habt. Bis zum nächsten Mal!</p>
+<p>Tobias: Tschüss, macht es gut!</p>
+  </section>
+
+  <details class="transcript"><summary>Transcript</summary><pre>Willkommen zu unserem Video-Podcast
+
+Lena: Hallo und herzlich willkommen zu einem neuen Video-Podcast auf YouTube! Ich bin Lena, ich bin Deutschlehrerin und die Gastgeberin dieses Podcasts. Heute bin ich nicht allein – ich brauche Hilfe. Hi!
+
+Tobias: Hallo, Lena!
+
+Lena: Mein Mann Tobias ist auch dabei. Wir sprechen heute über ein sehr wichtiges Thema: Arbeiten in Deutschland. Freust du dich auf das Gespräch?
+
+Tobias: Na klar, immer!
+
+Lena: Gebt uns einen Daumen nach oben, abonniert meinen Kanal und schreibt in die Kommentare: Was ist euer Beruf? Ich bin gespannt – und auch ein bisschen aufgeregt.
+
+Der kostenlose Deutschtest
+
+Lena: Das Thema ist nicht ganz einfach. Weißt du noch nicht, wie gut dein Deutsch ist? Dann klicke auf den Link unter dem Video und mach meinen kostenlosen Test. Der Test dauert etwa zehn Minuten. Du bekommst das Ergebnis per E-Mail. Viel Erfolg!
+
+Tobias&#x27; Weg in die Arbeitswelt
+
+Lena: Kannst du uns erzählen, wann du angefangen hast zu arbeiten und warum du heute hier bist?
+
+Tobias: Ja, das ist ein bisschen kompliziert. Ich habe mit 16 Jahren angefangen zu arbeiten. Danach bin ich wieder zur Schule gegangen und habe studiert. Während des Studiums habe ich auch gearbeitet. Nach meinem Studium, mit Mitte 20, habe ich dann Vollzeit gearbeitet.
+
+Tobias: Ich habe viele verschiedene Dinge gemacht. Ich habe bei Airbus gearbeitet und später als Bankkaufmann in einer Bank. Ich habe viel ausprobiert und viel gesehen. Deshalb weiß ich schon einiges über den deutschen Arbeitsmarkt.
+
+Lena: Ich glaube, du hast in unserem Freundeskreis viel Erfahrung. Deshalb bist du heute bei uns.
+
+Tobias: Danke, Lena. Ich bin ein neugieriger Mensch, und ich wollte immer wissen, wie die Dinge funktionieren. Als junger Mann habe ich mich oft gefragt: Was passt zu mir? Heute weiß ich: Ausprobieren ist besser, als lange zu überlegen.
+
+Welche Arbeitsbereiche wachsen gerade?
+
+Lena: Meine erste Frage ist ganz allgemein: Welche Arbeitsbereiche wachsen gerade? Welche Bereiche sind für Bewerber interessant?
+
+Tobias: Ich glaube, Büroarbeit wird in Deutschland immer wichtiger. Es gibt aber auch weiterhin viele Jobs in Fabriken und in der Produktion. Besonders wichtig sind heute alle Berufe rund um Computer und IT. Auch künstliche Intelligenz ist ein großes Thema. Künstliche Intelligenz ist eine Technik, mit der Computer bestimmte Aufgaben lösen können.
+
+Lena: Also sind vor allem IT-Berufe gefragt?
+
+Tobias: Ja, genau. Als ich jung war, war das noch anders. Damals hätte ich nicht gedacht, dass Computer einmal so wichtig werden. Heute arbeite ich selbst mit Computern und lerne jeden Tag etwas Neues. Ich bin mir sicher: Wer offen für Neues ist, hat gute Chancen.
+
+Lena: Als Lehrerin bin ich oft überrascht, wie schnell sich der Arbeitsmarkt verändert. Aber genau deshalb ist es gut, dass wir heute darüber sprechen.
+
+Master School und der Bildungsgutschein
+
+Lena: Vor Kurzem habe ich Master School entdeckt. Kennst du das?
+
+Tobias: Ja, klar. Master School arbeitet jetzt mit der deutschen Regierung zusammen. Menschen mit passenden Voraussetzungen können mit einem Bildungsgutschein kostenlos dort lernen. Der Staat bezahlt die ganze Ausbildung. Ist das nicht toll?
+
+Lena: Das klingt unglaublich. Und wer bekommt diesen Gutschein?
+
+Tobias: Den Bildungsgutschein stellt die Agentur für Arbeit aus. Wenn du beim Jobcenter gemeldet bist, berät dich dein Jobcenter und leitet dich weiter. Wenn du die Voraussetzungen erfüllst und die Förderung genehmigt wird, musst du nichts bezahlen. Der Gutschein gilt in der Regel drei Monate. Deshalb ist es wichtig, dass du dir vorher einen passenden Kurs aussuchst.
+
+Voraussetzungen, Kurse und Abschied
+
+Lena: Welche Voraussetzungen muss man erfüllen? Und was kann man dort lernen?
+
+Tobias: Also, du musst in Deutschland leben und arbeitslos oder arbeitssuchend gemeldet sein. Die Förderung ist auch möglich, wenn dir die Arbeitslosigkeit droht, zum Beispiel nach einer Kündigung. Du solltest gut Deutsch sprechen, etwa auf Niveau B2, und einen Computer mit Internet haben. Und du brauchst die Bereitschaft, jeden Tag etwas Neues zu lernen.
+
+Lena: Und was lernt man bei Master School?
+
+Tobias: Vor allem IT und Technik. Zum Beispiel Datenanalyse, Softwareentwicklung, Webentwicklung, Cloud, Cybersecurity und Kurse rund um künstliche Intelligenz. Die Kurse sind online, du lernst in einer Gruppe und mit Mentorinnen und Mentoren. Am Ende bekommst du ein Zertifikat, und Master School hilft dir auch bei der Jobsuche.
+
+Lena: Das klingt nach einer echten Chance. Ich bin überzeugt: Solche Angebote können für viele Menschen ein neuer Anfang sein.
+
+Tobias: Genau. Und ich bin mir sicher: Wer etwas Neues lernen will, findet heute mehr Möglichkeiten als je zuvor.
+
+Lena: Danke, Tobias, für das Gespräch. Und danke an euch fürs Zuschauen! Schreibt in die Kommentare, was euer Beruf ist und ob ihr schon einmal einen Bildungsgutschein genutzt habt. Bis zum nächsten Mal!
+
+Tobias: Tschüss, macht es gut!</pre></details>
+
+  <footer>
+    <span>Built with $html-podcast · TTS via speech_generator</span>
+    <span>Sprecher: Lena und Tobias · KI-Stimmen</span>
+  </footer>
+</main>
+</body>
+</html>
